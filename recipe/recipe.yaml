@@ -13,7 +13,7 @@ source:
   sha256: 87b466bca2475e29bb0323abc62c6c33cbcbcff47e5fb800a3e2099ac9620b90
 
 build:
-  number: 0
+  number: 1
   script:
     - if: unix
       then: |
@@ -33,7 +33,7 @@ build:
           mkdir -p $TVM_FFI_CMAKE
           sed -e "s|\${TVM_FFI_DIR}|${TVM_FFI_DIR}|g" -e "s|\${SHLIB_EXT}|${SHLIB_EXT}|g" \
             $RECIPE_DIR/tvm_ffi-cross.cmake.in > $TVM_FFI_CMAKE/tvm_ffi-config.cmake
-          export CMAKE_ARGS="$CMAKE_ARGS -Dtvm_ffi_ROOT=$TVM_FFI_CMAKE"
+          export CMAKE_ARGS="$CMAKE_ARGS -Dtvm_ffi_ROOT=$TVM_FFI_CMAKE -Dtvm_ffi_DIR=$TVM_FFI_CMAKE"
           # 2. Disable stub generation post-build step (it uses ctypes.CDLL to load the
           #    cross-compiled library which fails: arm64 lib on x86_64 host).
           sed 's/STUB_DIR.*STUB_INIT ON//' cpp/tvm_ffi/CMakeLists.txt > cpp/tvm_ffi/CMakeLists.txt.tmp
